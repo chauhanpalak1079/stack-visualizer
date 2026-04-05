@@ -10,199 +10,117 @@
 </head>
 <body>
 
-  <!-- ───── MAIN CONTENT ───── -->
-  <main>
+  <div class="app">
 
-    <!-- CONCEPT BANNER -->
-    <section class="concept-bar">
-      <div class="concept-item">
-        <span class="concept-icon">🥞</span>
-        <div>
-          <strong>LIFO Principle</strong>
-          <p>Last In, First Out</p>
+    <!-- ══ TOP BAR ══ -->
+    <header class="topbar">
+      <div class="concept-strip">
+        <div class="concept-item">
+          <span class="ci-icon">🥞</span>
+          <div class="ci-text"><strong>LIFO</strong><span>Last In, First Out</span></div>
+        </div>
+        <span class="csep">→</span>
+        <div class="concept-item">
+          <span class="ci-icon">⬆️</span>
+          <div class="ci-text"><strong>PUSH</strong><span>Add to top</span></div>
+        </div>
+        <span class="csep">→</span>
+        <div class="concept-item">
+          <span class="ci-icon">⬇️</span>
+          <div class="ci-text"><strong>POP</strong><span>Remove from top</span></div>
+        </div>
+        <span class="csep">→</span>
+        <div class="concept-item">
+          <span class="ci-icon">👁️</span>
+          <div class="ci-text"><strong>PEEK</strong><span>View top</span></div>
         </div>
       </div>
-      <div class="concept-sep">→</div>
-      <div class="concept-item">
-        <span class="concept-icon">⬆️</span>
-        <div>
-          <strong>PUSH</strong>
-          <p>Add to top</p>
+      <div class="mode-toggle">
+        <button class="mtab active" onclick="switchTab('array')">📦 Array</button>
+        <button class="mtab" onclick="switchTab('linked')">🔗 Linked List</button>
+      </div>
+    </header>
+
+    <!-- ══ MAIN GRID ══ -->
+    <div class="maingrid">
+
+      <!-- LEFT: visual panel -->
+      <div class="left-panel">
+
+        <div class="panel-title-row">
+          <span class="panel-title" id="panel-title">Array Stack</span>
+          <div class="stack-meta">
+            <span class="meta-tag" id="meta-top">TOP = -1</span>
+            <span class="meta-tag" id="meta-size">SIZE = 0 / 6</span>
+          </div>
         </div>
-      </div>
-      <div class="concept-sep">→</div>
-      <div class="concept-item">
-        <span class="concept-icon">⬇️</span>
-        <div>
-          <strong>POP</strong>
-          <p>Remove from top</p>
+
+        <div class="input-row">
+          <input type="number" id="val-input" placeholder="0–99" min="0" max="99" />
+          <button class="btn btn-push"  id="btn-push" >PUSH ⬆</button>
+          <button class="btn btn-pop"   id="btn-pop"  >POP ⬇</button>
+          <button class="btn btn-peek"  id="btn-peek" >PEEK 👁</button>
+          <button class="btn btn-reset" id="btn-reset">↺</button>
         </div>
-      </div>
-      <div class="concept-sep">→</div>
-      <div class="concept-item">
-        <span class="concept-icon">👁️</span>
-        <div>
-          <strong>PEEK</strong>
-          <p>View top element</p>
+
+        <div class="op-message" id="op-msg"></div>
+
+        <!-- Array visual -->
+        <div class="visual-body" id="vis-array">
+          <div class="vis-labels">
+            <span class="vlabel-top">TOP ↓</span>
+          </div>
+          <div class="array-stack" id="arr-stack"></div>
+          <div class="vlabel-bot">arr[0] — bottom</div>
+          <div class="mem-strip">
+            <span class="mem-title">🧠 memory layout</span>
+            <div class="mem-cells" id="arr-mem"></div>
+            <span class="mem-ptr">top = <span id="arr-mem-top">-1</span></span>
+          </div>
         </div>
-      </div>
-      <div class="concept-divider"></div>
-      <div class="nav-pills">
-        <button class="pill active" onclick="switchTab('array')">📦 Array Stack</button>
-        <button class="pill" onclick="switchTab('linked')">🔗 Linked List Stack</button>
-      </div>
-    </section>
 
-    <!-- ══════════ ARRAY STACK TAB ══════════ -->
-    <section id="tab-array" class="tab-section active">
-
-      <div class="section-label">MODE 01 — ARRAY IMPLEMENTATION</div>
-
-      <div class="visualizer-layout">
-
-        <!-- LEFT: Controls + Visual -->
-        <div class="visual-panel">
-          <div class="panel-header">
-            <h2>Array Stack</h2>
-            <div class="stack-meta">
-              <span class="meta-tag">TOP = <span id="arr-top-val">-1</span></span>
-              <span class="meta-tag">SIZE = <span id="arr-size-val">0</span> / 6</span>
+        <!-- Linked list visual -->
+        <div class="visual-body hidden" id="vis-linked">
+          <div class="vis-labels">
+            <span class="vlabel-top">HEAD (top) →</span>
+          </div>
+          <div class="ll-nodes" id="ll-nodes"></div>
+          <div class="mem-strip">
+            <span class="mem-title">🧠 heap — each node</span>
+            <div class="ll-anatomy">
+              <div class="anbox data-box">data<br><span id="anat-data">?</span></div>
+              <span class="an-arrow">→</span>
+              <div class="anbox next-box">*next<br><span id="anat-next">NULL</span></div>
             </div>
+            <span class="mem-note">malloc() allocates each node on the heap</span>
           </div>
-
-          <!-- Input -->
-          <div class="input-row">
-            <input type="number" id="arr-input" placeholder="Enter value…" min="0" max="99" />
-            <button class="btn btn-push" onclick="arrayPush()">PUSH ⬆</button>
-            <button class="btn btn-pop" onclick="arrayPop()">POP ⬇</button>
-            <button class="btn btn-peek" onclick="arrayPeek()">PEEK 👁</button>
-            <button class="btn btn-reset" onclick="arrayReset()">RESET ↺</button>
-          </div>
-
-          <!-- Message -->
-          <div id="arr-msg" class="op-message"></div>
-
-          <!-- Stack Visual -->
-          <div class="stack-visual-wrap">
-            <div class="stack-label-top">TOP ↓</div>
-            <div class="array-stack-container" id="arr-stack-container">
-              <!-- slots rendered by JS -->
-            </div>
-            <div class="stack-label-bottom">arr[0] (bottom)</div>
-
-            <!-- Index labels -->
-            <div class="index-labels" id="arr-index-labels"></div>
-          </div>
-
-          <!-- Memory diagram -->
-          <div class="memory-diagram">
-            <div class="mem-title">🧠 Memory Layout</div>
-            <div class="mem-array" id="arr-mem"></div>
-            <div class="mem-pointer" id="arr-mem-top">
-              <span class="mem-arrow">↑</span> top = <span id="arr-mem-top-val">-1</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- RIGHT: Code -->
-        <div class="code-panel">
-          <div class="code-tabs">
-            <button class="ctab active" onclick="showCode('array','struct')">Struct</button>
-            <button class="ctab" onclick="showCode('array','push')">Push</button>
-            <button class="ctab" onclick="showCode('array','pop')">Pop</button>
-            <button class="ctab" onclick="showCode('array','peek')">Peek</button>
-            <button class="ctab" onclick="showCode('array','full')">Full Code</button>
-          </div>
-          <div class="code-block-wrap">
-            <div class="code-label" id="arr-code-label">STRUCT DEFINITION</div>
-            <pre class="code-block" id="arr-code-display"></pre>
-          </div>
-          <div class="code-explain" id="arr-code-explain"></div>
         </div>
 
       </div>
 
-      <!-- Step-by-step explainer -->
-      <div class="step-explainer" id="arr-steps">
-        <div class="step-title">📋 What's happening?</div>
-        <div class="step-content" id="arr-step-content">Click PUSH, POP or PEEK to see step-by-step explanation here!</div>
-      </div>
-
-    </section>
-
-    <!-- ══════════ LINKED LIST STACK TAB ══════════ -->
-    <section id="tab-linked" class="tab-section">
-
-      <div class="section-label">MODE 02 — LINKED LIST IMPLEMENTATION</div>
-
-      <div class="visualizer-layout">
-
-        <!-- LEFT: Controls + Visual -->
-        <div class="visual-panel">
-          <div class="panel-header">
-            <h2>Linked List Stack</h2>
-            <div class="stack-meta">
-              <span class="meta-tag">TOP = <span id="ll-top-label">NULL</span></span>
-              <span class="meta-tag">SIZE = <span id="ll-size-val">0</span></span>
-            </div>
-          </div>
-
-          <div class="input-row">
-            <input type="number" id="ll-input" placeholder="Enter value…" min="0" max="99" />
-            <button class="btn btn-push" onclick="linkedPush()">PUSH ⬆</button>
-            <button class="btn btn-pop" onclick="linkedPop()">POP ⬇</button>
-            <button class="btn btn-peek" onclick="linkedPeek()">PEEK 👁</button>
-            <button class="btn btn-reset" onclick="linkedReset()">RESET ↺</button>
-          </div>
-
-          <div id="ll-msg" class="op-message"></div>
-
-          <!-- Linked list visual -->
-          <div class="ll-visual-wrap">
-            <div class="ll-top-label">HEAD (top) →</div>
-            <div class="ll-nodes-container" id="ll-nodes-container">
-              <div class="ll-null">NULL</div>
-            </div>
-          </div>
-
-          <!-- Memory diagram -->
-          <div class="memory-diagram">
-            <div class="mem-title">🧠 Heap Memory — Each Node</div>
-            <div class="ll-node-anatomy">
-              <div class="anatomy-box data-box">data<br><span id="anatomy-data">?</span></div>
-              <div class="anatomy-arrow">→</div>
-              <div class="anatomy-box next-box">*next<br><span id="anatomy-next">NULL</span></div>
-            </div>
-            <div class="mem-note">malloc() allocates each node dynamically on the heap</div>
-          </div>
+      <!-- RIGHT: code panel -->
+      <div class="right-panel">
+        <div class="code-tabs" id="code-tabs">
+          <button class="ctab active" data-tab="struct">Struct</button>
+          <button class="ctab" data-tab="push">Push</button>
+          <button class="ctab" data-tab="pop">Pop</button>
+          <button class="ctab" data-tab="peek">Peek</button>
+          <button class="ctab" data-tab="full">Full Code</button>
         </div>
-
-        <!-- RIGHT: Code -->
-        <div class="code-panel">
-          <div class="code-tabs">
-            <button class="ctab active" onclick="showCode('linked','struct')">Struct</button>
-            <button class="ctab" onclick="showCode('linked','push')">Push</button>
-            <button class="ctab" onclick="showCode('linked','pop')">Pop</button>
-            <button class="ctab" onclick="showCode('linked','peek')">Peek</button>
-            <button class="ctab" onclick="showCode('linked','full')">Full Code</button>
-          </div>
-          <div class="code-block-wrap">
-            <div class="code-label" id="ll-code-label">STRUCT DEFINITION</div>
-            <pre class="code-block" id="ll-code-display"></pre>
-          </div>
-          <div class="code-explain" id="ll-code-explain"></div>
-        </div>
-
+        <div class="code-label-bar" id="code-label-bar">STRUCT DEFINITION</div>
+        <pre class="code-block" id="code-display"></pre>
+        <div class="code-explain" id="code-explain"></div>
       </div>
 
-      <div class="step-explainer" id="ll-steps">
-        <div class="step-title">📋 What's happening?</div>
-        <div class="step-content" id="ll-step-content">Click PUSH, POP or PEEK to see step-by-step explanation here!</div>
-      </div>
+    </div><!-- /maingrid -->
 
-    </section>
+    <!-- ══ BOTTOM STEP BAR ══ -->
+    <footer class="stepbar">
+      <span class="step-icon">📋</span>
+      <div class="step-content" id="step-content">Click PUSH, POP or PEEK to see what the C code is doing — step by step!</div>
+    </footer>
 
-  </main>
+  </div>
 
   <script src="app.js"></script>
 </body>
